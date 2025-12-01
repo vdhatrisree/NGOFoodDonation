@@ -12,234 +12,141 @@
     <!-- App styles -->
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <style>
-      :root {
-        --primary: #7f5af0;
-        --secondary: #00e5ff;
-        --accent: #ff7b72;
-        --background: #0f172a;
-        --text: #ffffff;
-        --shadow: 0 8px 24px rgba(127, 90, 240, 0.3);
-      }
-
-      body {
-        background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
-        color: var(--text);
-        font-family: 'Poppins', sans-serif;
-        overflow-x: hidden;
-      }
-
-      .navbar {
-        background: rgba(17, 24, 39, 0.8);
-        backdrop-filter: blur(10px);
+      /* Features become a vertical column with centered width */
+      .features .grid-3 { grid-template-columns: 1fr; gap: 26px; width: min(720px, 92%); margin: 0 auto; }
+      /* Initial state for scroll-animated feature cards */
+      .feature-card { opacity: 0; transform: translateY(32px) scale(0.94); transform-origin: center center; }
+      /* Themed feature cards */
+      .features .feature-card { 
+        border: 1px solid rgba(148,163,184,0.22);
         box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
       }
-
-      .brand span.logo i {
-        color: var(--accent);
-        animation: pulse 2s infinite;
-      }
-
-      .nav-actions a {
-        color: var(--secondary);
-        transition: color 0.3s ease;
-      }
-      .nav-actions a:hover {
-        color: var(--accent);
-      }
-
-      /* Hero section */
-      .hero-title {
-        font-weight: 700;
-        font-size: 2.5rem;
-        background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: fadeUp 1.4s ease-out, shimmer 3s infinite linear;
-      }
-
-      .hero-subtitle {
-        color: #cbd5e1;
-        font-size: 1.1rem;
-        animation: fadeUp 1.8s ease-out;
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        border: none;
-        color: #fff;
-        box-shadow: var(--shadow);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-      .btn-primary:hover {
-        transform: scale(1.08);
-        box-shadow: 0 12px 30px rgba(127, 90, 240, 0.4);
-      }
-
-      .btn-ghost {
-        border: 2px solid var(--accent);
-        color: var(--accent);
-        transition: all 0.3s ease;
-      }
-      .btn-ghost:hover {
-        background: var(--accent);
-        color: #fff;
-      }
-
-      .hero-hashtag {
-        color: var(--secondary);
-        font-weight: 600;
-        letter-spacing: 1px;
-        animation: glow 2.5s infinite alternate;
-      }
-
-      /* Features section */
-      .features {
-        background: linear-gradient(180deg, rgba(127, 90, 240, 0.05), rgba(0, 229, 255, 0.08));
-        padding: 4rem 0;
-      }
-
-      .feature-card {
-        border-radius: 18px;
-        color: #fff;
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-      }
-
-      .feature-card:hover {
-        transform: translateY(-10px) scale(1.03);
-        box-shadow: 0 15px 40px rgba(127, 90, 240, 0.25);
-      }
-
-      .feature-card h3 {
-        background: linear-gradient(90deg, var(--secondary), var(--accent));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: shimmer 3s infinite linear;
-      }
-
+      /* Donors card */
       .features .feature-card:nth-child(1) {
-        background: linear-gradient(135deg, rgba(255, 123, 114, 0.25), rgba(127, 90, 240, 0.25));
+        background: linear-gradient(135deg, rgba(16,185,129,0.20), rgba(15,23,42,0.35));
       }
+      .features .feature-card:nth-child(1) .icon {
+        background: linear-gradient(135deg, var(--accent), #34d399);
+        box-shadow: 0 10px 20px rgba(16,185,129,.35);
+      }
+      /* Volunteers card */
       .features .feature-card:nth-child(2) {
-        background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(255, 123, 114, 0.25));
+        background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(15,23,42,0.35));
       }
+      .features .feature-card:nth-child(2) .icon {
+        background: linear-gradient(135deg, var(--primary), var(--primary-2));
+        box-shadow: 0 10px 20px rgba(56,189,248,.35);
+      }
+      /* Smart Matching card */
       .features .feature-card:nth-child(3) {
-        background: linear-gradient(135deg, rgba(127, 90, 240, 0.25), rgba(0, 229, 255, 0.25));
+        background: linear-gradient(135deg, rgba(56,189,248,0.24), rgba(16,185,129,0.18));
       }
-
-      .icon {
-        font-size: 2.5rem;
-        background: linear-gradient(135deg, var(--accent), var(--secondary));
-        color: white;
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;
+      .features .feature-card:nth-child(3) .icon {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        box-shadow: 0 10px 20px rgba(56,189,248,.30), 0 8px 18px rgba(16,185,129,.25);
+      }
+      /* Hero image styling */
+      .hero-image-container {
         display: flex;
         justify-content: center;
         align-items: center;
-        margin-bottom: 1rem;
-        box-shadow: 0 8px 24px rgba(255, 123, 114, 0.4);
-        animation: pop 1.2s ease-in-out;
+        position: relative;
       }
-
-      /* Animations */
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(40px); }
-        to { opacity: 1; transform: translateY(0); }
+      .hero-image {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
-
-      @keyframes shimmer {
-        0% { background-position: -200px 0; }
-        100% { background-position: 200px 0; }
+      .hero-image:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(37,99,235,0.2);
       }
-
-      @keyframes glow {
-        0% { text-shadow: 0 0 8px var(--secondary); }
-        100% { text-shadow: 0 0 18px var(--accent); }
-      }
-
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.15); }
-      }
-
-      @keyframes pop {
-        0% { transform: scale(0.8); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-image-container {
+          order: -1;
+          margin-bottom: 2rem;
+        }
+        .hero-image {
+          max-width: 400px;
+        }
       }
     </style>
   </head>
-
   <body>
     <div id="smooth-wrapper">
       <div id="smooth-content">
-        <!-- Navbar -->
-        <header class="navbar">
-          <div class="container navbar-inner">
-            <a class="brand" href="/">
-              <span class="logo"><i class="fa-solid fa-heart"></i></span>
-              <span>NGO Donate</span>
-            </a>
-            <nav class="nav-actions">
-              <a href="/login">Login</a>
-              <a href="/signup">Sign Up</a>
-            </nav>
-          </div>
-        </header>
-
-        <!-- Hero -->
-        <section class="hero">
-          <div class="container hero-grid">
-            <div>
-              <h1 class="hero-title">
-                <i class="fa-solid fa-hand-holding-heart text-success"></i>
-                Connect food donors with volunteers.
-              </h1>
-              <p class="hero-subtitle">Reduce food waste, fight hunger, and amplify impact across the community.</p>
-              <div class="cta-row">
-                <a class="btn-primary" href="/login">Login</a>
-                <a class="btn-ghost" href="/signup">Create account</a>
-              </div>
-              <div class="hero-hashtag">#JoinTheMovement</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Features -->
-        <section class="features">
-          <div class="container grid-3">
-            <article class="card feature-card text-start">
-              <div class="icon"><i class="fa-solid fa-donate"></i></div>
-              <h3>For Donors</h3>
-              <p>Easily donate excess food and see your real-time impact.</p>
-            </article>
-            <article class="card feature-card text-start">
-              <div class="icon"><i class="fa-solid fa-hands-holding"></i></div>
-              <h3>For Volunteers</h3>
-              <p>Discover nearby pickups and deliver to those in need.</p>
-            </article>
-            <article class="card feature-card text-start">
-              <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
-              <h3>Smart Matching</h3>
-              <p>We prioritize proximity and availability to reduce travel time.</p>
-            </article>
-          </div>
-        </section>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="/">
+          <span class="logo"><i class="fa-solid fa-heart"></i></span>
+          <span>NGO Donate</span>
+        </a>
+        <nav class="nav-actions">
+          <a href="/login">Login</a>
+          <a href="/signup">Sign Up</a>
+        </nav>
       </div>
-    </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">
+            <i class="fa-solid fa-hand-holding-heart text-success"></i>
+            Connect food donors with volunteers.
+          </h1>
+          <p class="hero-subtitle">Reduce food waste, fight hunger, and amplify impact across the community.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="/login">Login</a>
+            <a class="btn-ghost" href="/signup">Create account</a>
+          </div>
+          <div class="hero-hashtag">#JoinTheMovement</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="container grid-3">
+        <article class="card feature-card text-start">
+          <div class="icon"><i class="fa-solid fa-donate"></i></div>
+          <h3>For Donors</h3>
+          <p>Easily donate excess food and see your real-time impact.</p>
+        </article>
+        <article class="card feature-card text-start">
+          <div class="icon"><i class="fa-solid fa-hands-holding"></i></div>
+          <h3>For Volunteers</h3>
+          <p>Discover nearby pickups and deliver to those in need.</p>
+        </article>
+        <article class="card feature-card text-start">
+          <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>Smart Matching</h3>
+          <p>We prioritize proximity and availability to reduce travel time.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- Vendors -->
+      </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script>
-      gsap.from(".feature-card", {
-        scrollTrigger: ".features",
-        opacity: 0,
-        y: 60,
-        duration: 1,
-        stagger: 0.3,
-        ease: "power3.out"
-      });
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollSmoother.min.js"></script>
+
+    <!-- App script -->
+    <script src="/assets/js/main.js"></script>
   </body>
 </html>
